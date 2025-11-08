@@ -1,26 +1,113 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Design System Colors */
+  --color-black: #000000;
+  --color-dark: #0A0A0A;
+  --color-surface: #1A1A1A;
+  --color-subtle: #2A2A2A;
+  --color-primary: #FFFFFF;
+  --color-secondary: #A0A0A0;
+  --color-muted: #6B6B6B;
+  --color-accent: #FF6B35;
+  --color-accent-hover: #FF8C5A;
+  
+  /* ShadCN UI Colors (mapped to design system) */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary-shadcn: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary-shadcn: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-shadcn: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-shadcn: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  /* Custom Shadows */
+  --shadow-dark-soft: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-dark-medium: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-dark-large: 0 8px 32px rgba(0, 0, 0, 0.5);
+  
+  /* Glassmorphism Support */
+  --backdrop-blur-sm: blur(4px);
+  --backdrop-blur-md: blur(12px);
+  --backdrop-blur-xl: blur(24px);
+  
+  /* Fonts */
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
+  
+  /* Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.625rem;
+  
+  /* Design System - Dark Mode First */
+  --background: #000000;
+  --foreground: #FFFFFF;
+  --card: #1A1A1A;
+  --card-foreground: #FFFFFF;
+  --popover: #1A1A1A;
+  --popover-foreground: #FFFFFF;
+  --primary: #FFFFFF;
+  --primary-foreground: #000000;
+  --secondary: #A0A0A0;
+  --secondary-foreground: #000000;
+  --muted: #6B6B6B;
+  --muted-foreground: #FFFFFF;
+  --accent: #FF6B35;
+  --accent-foreground: #FFFFFF;
+  --destructive: #EF4444;
+  --border: #2A2A2A;
+  --input: #2A2A2A;
+  --ring: #FF6B35;
+}
+
+.dark {
+  /* Same as root - dark mode first */
+  --background: #000000;
+  --foreground: #FFFFFF;
+  --card: #1A1A1A;
+  --card-foreground: #FFFFFF;
+  --popover: #1A1A1A;
+  --popover-foreground: #FFFFFF;
+  --primary: #FFFFFF;
+  --primary-foreground: #000000;
+  --secondary: #A0A0A0;
+  --secondary-foreground: #000000;
+  --muted: #6B6B6B;
+  --muted-foreground: #FFFFFF;
+  --accent: #FF6B35;
+  --accent-foreground: #FFFFFF;
+  --destructive: #EF4444;
+  --border: #2A2A2A;
+  --input: #2A2A2A;
+  --ring: #FF6B35;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-black text-white;
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
 }
